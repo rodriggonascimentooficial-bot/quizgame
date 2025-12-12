@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisdom Quiz - PWA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4a90e2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+</head>
+<body>
+
+<section id="login-screen" class="screen active">
+    <div class="header">
+        <h1>Wisdom Quiz</h1>
+        <p>Seu Desafio Diário de Conhecimento</p>
+    </div>
+    
+    <div class="content">
+        <form id="login-form" class="auth-form">
+            <h2><i class="fas fa-sign-in-alt"></i> Entrar</h2>
+            <div class="input-group">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" required>
+            </div>
+            <div class="input-group">
+                <label for="login-password">Senha</label>
+                <input type="password" id="login-password" required>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="login()">Acessar</button>
+            <p class="link" onclick="resetPassword()">Esqueceu a senha?</p>
+            <p class="link" onclick="switchForm('register')">Não tem conta? Cadastre-se</p>
+        </form>
+
+        <form id="register-form" class="auth-form hidden-form">
+            <h2><i class="fas fa-user-plus"></i> Novo Usuário</h2>
+            <div class="input-group">
+                <label for="register-email">E-mail</label>
+                <input type="email" id="register-email" required>
+            </div>
+            <div class="input-group">
+                <label for="register-password">Senha (mín. 6)</label>
+                <input type="password" id="register-password" required>
+            </div>
+            <div class="input-group">
+                <label for="register-confirm-password">Confirmar Senha</label>
+                <input type="password" id="register-confirm-password" required>
+            </div>
+            <button type="button" class="btn btn-success" onclick="registerUser()">Registrar</button>
+            <p class="link" onclick="switchForm('login')">Já sou cadastrado? Entrar</p>
+        </form>
+        
+        <div class="social-login">
+            <p>Ou acesse com:</p>
+            <button class="btn btn-google" onclick="loginSocial('Google')"><i class="fab fa-google"></i> Google</button>
+            <button class="btn btn-facebook" onclick="loginSocial('Facebook')"><i class="fab fa-facebook"></i> Facebook</button>
+        </div>
+    </div>
+</section>
+
+<section id="main-menu-screen" class="screen hidden">
+    <div class="header user-info">
+        <h1 id="welcome-message">Olá, Usuário!</h1>
+        <p>Nível Atual: <span id="user-current-level">Iniciante</span></p>
+    </div>
+    <div class="content main-menu">
+        <button class="btn btn-primary btn-large" onclick="showScreen('game-menu-screen')">
+            <i class="fas fa-play"></i> Iniciar Novo Quiz
+        </button>
+        
+        <button class="btn btn-secondary" onclick="showScreen('ranking-screen')">
+            <i class="fas fa-trophy"></i> Ranking Global
+        </button>
+        
+        <button class="btn btn-secondary" onclick="showScreen('support-screen')">
+            <i class="fas fa-question-circle"></i> Suporte
+        </button>
+
+        <button class="btn btn-secondary" onclick="showScreen('credits-screen')">
+            <i class="fas fa-award"></i> Créditos
+        </button>
+        <button class="btn btn-danger" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Sair
+        </button>
+    </div>
+</section>
+
+<section id="game-menu-screen" class="screen
